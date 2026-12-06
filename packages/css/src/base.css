@@ -1,0 +1,29 @@
+/* Base: variables comunes y reglas de foco. Los colores vienen de .martia-theme-* (themes.css). */
+:where([class*='martia-theme-'], .martia-root) {
+  --martia-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --martia-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --martia-ring: 0 0 0 2px var(--martia-card), 0 0 0 4px var(--martia-accent);
+  font-family: var(--martia-font);
+  color: var(--martia-ink);
+  font-feature-settings: 'cv11', 'ss03';
+  -webkit-font-smoothing: antialiased;
+}
+.martia-dark { color-scheme: dark; }
+
+/* Todos los controles comparten el mismo anillo de foco */
+:where(.martia-btn, .martia-seg__item, .martia-tab, .martia-icon-btn, .martia-menu__item, .martia-nav__item, .martia-page, .martia-acc__head, .martia-crumb__link, .martia-tree__row, .martia-th__btn):focus-visible {
+  outline: none;
+  box-shadow: var(--martia-ring);
+}
+.martia-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.martia-num { font-variant-numeric: tabular-nums; }
+.martia-mono { font-family: var(--martia-mono); }
+
+@keyframes martia-spin { to { transform: rotate(360deg); } }
+@keyframes martia-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* El proveedor de tema pinta su propio fondo: así una zona oscura dentro de una página clara sigue siendo legible. */
+.martia-root { background-color: var(--martia-bg); }

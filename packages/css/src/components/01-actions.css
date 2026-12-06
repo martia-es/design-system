@@ -1,0 +1,59 @@
+/* ---------- Button ---------- */
+.martia-btn {
+  --btn-bg: var(--martia-fill); --btn-fg: var(--martia-on-fill); --btn-bd: transparent;
+  --btn-hover: var(--martia-fill-hover); --btn-press: var(--martia-fill-press);
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; flex: none;
+  height: 38px; padding: 0 18px; box-sizing: border-box;
+  border: 1px solid var(--btn-bd); border-radius: var(--martia-radius);
+  background: var(--btn-bg); color: var(--btn-fg);
+  font: 600 14px/1 var(--martia-font); letter-spacing: 0; white-space: nowrap; text-decoration: none;
+  cursor: pointer; transition: background-color 0.15s, border-color 0.15s, transform 0.06s;
+}
+.martia-btn:hover:not(:disabled, [aria-disabled='true']) { background: var(--btn-hover); }
+.martia-btn:active:not(:disabled, [aria-disabled='true']) { background: var(--btn-press); transform: scale(0.98); }
+.martia-btn--sm { height: 32px; padding: 0 14px; font-size: 13px; }
+.martia-btn--lg { height: 46px; padding: 0 24px; font-size: 15px; }
+.martia-btn--pill { border-radius: 999px; }
+.martia-btn--soft { --btn-bg: var(--martia-chip); --btn-fg: var(--martia-ink); --btn-hover: color-mix(in srgb, var(--martia-ink) 9%, var(--martia-card)); --btn-press: color-mix(in srgb, var(--martia-ink) 14%, var(--martia-card)); }
+.martia-btn--outline { --btn-bg: var(--martia-card); --btn-fg: var(--martia-ink); --btn-bd: var(--martia-line-strong); --btn-hover: var(--martia-chip); --btn-press: var(--martia-sel); }
+.martia-btn--outline:hover:not(:disabled) { border-color: color-mix(in srgb, var(--martia-muted) 40%, var(--martia-card)); }
+.martia-btn--ghost { --btn-bg: transparent; --btn-fg: var(--martia-ink); --btn-hover: var(--martia-chip); --btn-press: var(--martia-sel); }
+.martia-btn--danger { --btn-bg: var(--martia-err); --btn-fg: var(--martia-on-err); --btn-hover: color-mix(in srgb, var(--martia-err) 88%, #000); --btn-press: color-mix(in srgb, var(--martia-err) 78%, #000); }
+.martia-btn--icon { width: 38px; padding: 0; }
+.martia-btn--icon.martia-btn--sm { width: 32px; }
+.martia-btn--icon.martia-btn--lg { width: 46px; }
+.martia-btn:disabled, .martia-btn[aria-disabled='true'] { background: var(--martia-chip); color: var(--martia-faint); border-color: transparent; cursor: not-allowed; }
+.martia-btn--ghost:disabled { background: transparent; }
+.martia-btn--outline:disabled { border-color: var(--martia-line); }
+.martia-btn[aria-busy='true'] { cursor: progress; }
+.martia-btn__spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: martia-spin 0.7s linear infinite; flex: none; }
+.martia-btn svg { flex: none; }
+
+/* Botón de icono suelto (cerrar, kebab…) */
+.martia-icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; padding: 0; border: 0; border-radius: var(--martia-radius); background: transparent; color: var(--martia-muted); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.martia-icon-btn:hover { background: var(--martia-chip); color: var(--martia-ink); }
+.martia-icon-btn--sm { width: 32px; height: 32px; }
+
+/* ---------- Spinner ---------- */
+.martia-spinner { --sp: 32px; --sp-color: var(--martia-accent); display: inline-flex; align-items: center; gap: 12px; color: var(--martia-ink); font-size: 14px; font-weight: 500; }
+.martia-spinner--sm { --sp: 18px; } .martia-spinner--lg { --sp: 56px; }
+.martia-spinner--ink { --sp-color: var(--martia-ink); } .martia-spinner--muted { --sp-color: var(--martia-muted); }
+.martia-spinner__label { color: var(--martia-muted); }
+.martia-spinner__ring { width: var(--sp); height: var(--sp); box-sizing: border-box; flex: none; border-radius: 50%; border: calc(var(--sp) / 11 + 1px) solid color-mix(in srgb, var(--sp-color) 18%, transparent); border-top-color: var(--sp-color); animation: martia-spin 0.8s linear infinite; }
+.martia-spinner__dots { display: inline-flex; align-items: center; gap: calc(var(--sp) / 6); height: var(--sp); }
+.martia-spinner__dots i { width: max(6px, calc(var(--sp) / 4)); height: max(6px, calc(var(--sp) / 4)); border-radius: 50%; background: var(--sp-color); animation: martia-bounce 1.2s ease-in-out infinite; }
+.martia-spinner__dots i:nth-child(2) { animation-delay: 0.15s; } .martia-spinner__dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes martia-bounce { 0%, 80%, 100% { transform: scale(0.55); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+/* «Trazas»: el logo de MemTrace destilando tres barras */
+.martia-spinner__trazas { width: var(--sp); height: var(--sp); flex: none; display: block; }
+.martia-spinner__trazas rect { fill: var(--sp-color); animation: 2.8s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+.martia-spinner__trazas .zb2k { fill: var(--martia-highlight); opacity: 0; }
+.martia-spinner__trazas .zb1 { transform-origin: 5px 9.5px; animation-name: martia-d1; }
+.martia-spinner__trazas .zb2t { transform-origin: 10px 16.5px; animation-name: martia-d2t; }
+.martia-spinner__trazas .zb2k { transform-origin: 10px 16.5px; animation-name: martia-d2k; }
+.martia-spinner__trazas .zb3 { transform-origin: 7px 23.5px; animation-name: martia-d3; }
+@keyframes martia-d1 { 0% { transform: translateY(0) scaleX(0); opacity: 1; } 16%, 30% { transform: translateY(0) scaleX(1); opacity: 1; } 55%, 100% { transform: translateY(7px) scaleX(1); opacity: 0; } }
+@keyframes martia-d3 { 0%, 8% { transform: translateY(0) scaleX(0); opacity: 1; } 24%, 30% { transform: translateY(0) scaleX(1); opacity: 1; } 55%, 100% { transform: translateY(-7px) scaleX(1); opacity: 0; } }
+@keyframes martia-d2t { 0%, 4% { transform: scaleX(0); opacity: 1; } 20%, 50% { transform: scaleX(1); opacity: 1; } 55%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes martia-d2k { 0%, 50% { transform: scaleY(1); opacity: 0; } 55% { opacity: 1; } 63% { transform: scaleY(1.45); opacity: 1; } 72%, 88% { transform: scaleY(1); opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .martia-spinner__trazas .zb2t { opacity: 1; } .martia-spinner__trazas rect { animation: none; } .martia-spinner__ring { animation: none; } }

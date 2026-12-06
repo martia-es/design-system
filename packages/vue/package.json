@@ -1,0 +1,15 @@
+{
+  "name": "@martia/vue",
+  "version": "0.1.0",
+  "description": "Componentes Vue 3 de la librería de diseño (MemTrace).",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "scripts": { "build": "tsup src/index.ts --format esm --dts --clean --external vue --external @martia/css" },
+  "peerDependencies": { "@martia/css": "^0.1.0", "vue": "^3.4" },
+  "devDependencies": { "@martia/css": "*" }
+}

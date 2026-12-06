@@ -1,0 +1,79 @@
+/* ---------- Field + Input ---------- */
+.martia-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.martia-field__label { font-size: 13px; font-weight: 600; color: var(--martia-ink); }
+.martia-field__help { font-size: 13px; line-height: 1.5; color: var(--martia-muted); }
+.martia-field__error { font-size: 13px; line-height: 1.5; color: var(--martia-err); }
+.martia-field__ok { font-size: 13px; line-height: 1.5; color: var(--martia-ok); }
+
+.martia-input, .martia-select, .martia-textarea {
+  width: 100%; box-sizing: border-box; height: 38px; padding: 0 12px;
+  border: 1px solid var(--martia-line-strong); border-radius: var(--martia-radius); background: var(--martia-card); color: var(--martia-ink);
+  font: 400 14px/1.4 var(--martia-font); transition: border-color 0.15s, box-shadow 0.15s;
+}
+.martia-input::placeholder, .martia-textarea::placeholder { color: var(--martia-faint); }
+.martia-input:hover:not(:disabled), .martia-select:hover:not(:disabled), .martia-textarea:hover:not(:disabled) { border-color: color-mix(in srgb, var(--martia-muted) 40%, var(--martia-card)); }
+.martia-input:focus, .martia-select:focus, .martia-textarea:focus { outline: none; border-color: var(--martia-accent); box-shadow: 0 0 0 3px var(--martia-halo); }
+.martia-input--sm, .martia-select--sm { height: 32px; font-size: 13px; }
+.martia-input--lg, .martia-select--lg { height: 46px; font-size: 15px; padding: 0 14px; }
+.martia-input[aria-invalid='true'], .martia-select[aria-invalid='true'], .martia-textarea[aria-invalid='true'] { border-color: var(--martia-err); }
+.martia-input[aria-invalid='true']:focus, .martia-textarea[aria-invalid='true']:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--martia-err) 25%, transparent); }
+.martia-input:disabled, .martia-select:disabled, .martia-textarea:disabled { background: var(--martia-chip); color: var(--martia-faint); cursor: not-allowed; }
+.martia-textarea { height: auto; min-height: 96px; padding: 10px 12px; resize: vertical; }
+
+.martia-input-wrap { position: relative; display: flex; align-items: center; }
+.martia-input-wrap > svg { position: absolute; left: 12px; color: var(--martia-muted); pointer-events: none; }
+.martia-input-wrap > .martia-input { padding-left: 38px; }
+
+/* Select nativo con el mismo aspecto */
+.martia-select { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20' fill='none' stroke='%2371717a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; }
+
+/* ---------- Checkbox · Radio · Switch ---------- */
+.martia-option { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.martia-option--disabled { opacity: 0.55; cursor: not-allowed; }
+.martia-option__text { display: flex; flex-direction: column; gap: 2px; }
+.martia-option__title { font-size: 14px; font-weight: 500; color: var(--martia-ink); }
+.martia-option__desc { font-size: 13px; color: var(--martia-muted); }
+
+.martia-check { appearance: none; -webkit-appearance: none; margin: 1px 0 0; width: 20px; height: 20px; flex: none; position: relative; cursor: pointer;
+  border: 1.5px solid var(--martia-line-strong); border-radius: max(var(--martia-radius) - 3px, 4px); background: var(--martia-card); transition: background-color 0.15s, border-color 0.15s; }
+.martia-check:hover:not(:disabled) { border-color: var(--martia-fill); }
+.martia-check:checked, .martia-check:indeterminate { background: var(--martia-fill); border-color: var(--martia-fill); }
+.martia-check:checked::after { content: ''; position: absolute; left: 5.5px; top: 2px; width: 5px; height: 10px; border: solid var(--martia-on-fill); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.martia-check:indeterminate::after { content: ''; position: absolute; left: 4px; right: 4px; top: 8px; height: 2px; background: var(--martia-on-fill); border-radius: 1px; }
+.martia-check:focus-visible { outline: none; box-shadow: var(--martia-ring); }
+.martia-check:disabled { cursor: not-allowed; }
+.martia-check--radio { border-radius: 50%; }
+.martia-check--radio:checked { background: var(--martia-card); }
+.martia-check--radio:checked::after { inset: 4px; left: 4px; top: 4px; width: auto; height: auto; border: 0; border-radius: 50%; background: var(--martia-fill); transform: none; }
+
+.martia-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--martia-line); }
+.martia-switch { appearance: none; -webkit-appearance: none; margin: 0; flex: none; position: relative; width: 46px; height: 28px; border-radius: 999px; border: 0; background: var(--martia-line-strong); cursor: pointer; transition: background-color 0.15s; }
+.martia-switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28); transition: transform 0.15s; }
+.martia-switch:checked { background: var(--martia-fill); }
+.martia-switch:checked::before { transform: translateX(18px); }
+.martia-switch:focus-visible { outline: none; box-shadow: var(--martia-ring); }
+.martia-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Segmented ---------- */
+.martia-seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: calc(var(--martia-radius) + 2px); background: var(--martia-chip); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--martia-line) 60%, transparent); }
+.martia-seg--full { display: flex; width: 100%; }
+.martia-seg__item { flex: none; height: 38px; padding: 0 20px; border: 0; border-radius: var(--martia-radius); background: transparent; color: var(--martia-muted); font: 600 13.5px/1 var(--martia-font); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.martia-seg--full .martia-seg__item { flex: 1; }
+.martia-seg--sm .martia-seg__item { height: 32px; padding: 0 14px; font-size: 12.5px; }
+.martia-seg__item:hover { color: var(--martia-ink); }
+.martia-seg__item[aria-pressed='true'], .martia-seg__item[aria-checked='true'] { background: var(--martia-card); color: var(--martia-ink); box-shadow: 0 0 0 1px var(--martia-line); }
+
+/* ---------- Dropzone ---------- */
+.martia-drop { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 40px 24px; border: 1.5px dashed var(--martia-line-strong); border-radius: calc(var(--martia-radius) + 4px); background: var(--martia-card); transition: background-color 0.15s, border-color 0.15s; }
+.martia-drop--over { border-color: var(--martia-accent); background: var(--martia-accent-soft); }
+.martia-drop--error { border-color: var(--martia-err); background: var(--martia-err-bg); }
+.martia-drop__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--martia-chip); color: var(--martia-muted); margin-bottom: 8px; }
+.martia-drop--error .martia-drop__icon { background: var(--martia-card); color: var(--martia-err); }
+.martia-drop__title { font-size: 15px; font-weight: 600; color: var(--martia-ink); }
+.martia-drop--error .martia-drop__title { color: var(--martia-err); }
+.martia-drop__hint { font-size: 14px; color: var(--martia-muted); }
+.martia-drop__action { margin-top: 12px; }
+.martia-drop__file { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 420px; margin-top: 14px; padding: 12px 14px; box-sizing: border-box; border: 1px solid var(--martia-line); border-radius: var(--martia-radius); background: var(--martia-card); font-size: 12.5px; color: var(--martia-muted); }
+.martia-drop__file b { font: 500 12.5px var(--martia-mono); color: var(--martia-ink); }

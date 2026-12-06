@@ -1,0 +1,63 @@
+/* ---------- Banner ---------- */
+.martia-banner { --bn-bg: var(--martia-accent-soft); --bn-fg: var(--martia-accent-text);
+  display: flex; align-items: flex-start; gap: 14px; padding: 18px; box-sizing: border-box; border: 1px solid var(--martia-line); border-radius: calc(var(--martia-radius) + 2px); background: var(--martia-card); }
+.martia-banner--ok { --bn-bg: var(--martia-ok-bg); --bn-fg: var(--martia-ok); } .martia-banner--warn { --bn-bg: var(--martia-warn-bg); --bn-fg: var(--martia-warn); } .martia-banner--err { --bn-bg: var(--martia-err-bg); --bn-fg: var(--martia-err); }
+.martia-banner--tinted { background: var(--bn-bg); border-color: transparent; }
+.martia-banner__icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--martia-radius); background: var(--bn-bg); color: var(--bn-fg); }
+.martia-banner--tinted .martia-banner__icon { background: var(--martia-card); }
+.martia-banner__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 1px; }
+.martia-banner__title { font-size: 15px; font-weight: 600; color: var(--martia-ink); }
+.martia-banner__body { font-size: 14px; line-height: 1.55; color: var(--martia-muted); }
+.martia-banner__actions { display: flex; gap: 20px; margin-top: 8px; }
+.martia-link-btn { padding: 0; border: 0; background: none; font: 600 14px/1.4 var(--martia-font); color: var(--martia-accent-text); cursor: pointer; border-radius: 4px; }
+.martia-link-btn:hover { text-decoration: underline; } .martia-link-btn--muted { color: var(--martia-muted); font-weight: 500; }
+.martia-link-btn:focus-visible { outline: none; box-shadow: var(--martia-ring); }
+
+/* ---------- Skeleton · Progress ---------- */
+.martia-skeleton { display: block; height: 12px; border-radius: 999px; background: var(--martia-sel); animation: martia-pulse 1.4s ease-in-out infinite; }
+.martia-skeleton--block { border-radius: calc(var(--martia-radius) + 2px); } .martia-skeleton--circle { border-radius: 50%; }
+.martia-progress { display: flex; flex-direction: column; gap: 10px; }
+.martia-progress__head { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; color: var(--martia-ink); }
+.martia-progress__head span:last-child { font-weight: 400; color: var(--martia-muted); font-variant-numeric: tabular-nums; }
+.martia-progress__track { position: relative; overflow: hidden; height: 8px; border-radius: 999px; background: var(--martia-chip); box-shadow: inset 0 0 0 1px var(--martia-line); }
+.martia-progress__bar { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--martia-accent); transition: width 0.3s; }
+.martia-progress--indet .martia-progress__bar { width: 40%; animation: martia-indet 1.3s ease-in-out infinite; }
+@keyframes martia-indet { 0% { left: -40%; } 100% { left: 100%; } }
+
+/* ---------- Toast ---------- */
+.martia-toast { display: flex; align-items: flex-start; gap: 14px; width: min(400px, 100%); box-sizing: border-box; padding: 16px 16px 16px 18px; background: var(--martia-card); border: 1px solid var(--martia-line); border-radius: calc(var(--martia-radius) + 2px); box-shadow: var(--martia-shadow); }
+.martia-toast__icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--martia-radius); background: var(--martia-accent-soft); color: var(--martia-accent-text); }
+.martia-toast--ok .martia-toast__icon { background: var(--martia-ok-bg); color: var(--martia-ok); } .martia-toast--warn .martia-toast__icon { background: var(--martia-warn-bg); color: var(--martia-warn); } .martia-toast--err .martia-toast__icon { background: var(--martia-err-bg); color: var(--martia-err); }
+.martia-toast__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 2px; }
+.martia-toast__title { font-size: 15px; font-weight: 600; color: var(--martia-ink); } .martia-toast__body { font-size: 13.5px; line-height: 1.55; color: var(--martia-muted); }
+.martia-toast-region { position: fixed; z-index: 1100; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------- Modal ---------- */
+.martia-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: var(--martia-overlay); }
+.martia-modal { --w: 520px; display: flex; flex-direction: column; width: min(var(--w), 100%); max-height: calc(100vh - 32px); box-sizing: border-box; border: 1px solid var(--martia-line); border-radius: calc(var(--martia-radius) + 4px); background: var(--martia-card); color: var(--martia-ink); box-shadow: var(--martia-shadow); }
+.martia-modal--sm { --w: 400px; } .martia-modal--lg { --w: 680px; }
+.martia-modal__head { display: flex; align-items: flex-start; gap: 14px; padding: 24px 24px 6px; }
+.martia-modal__icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: var(--martia-radius); background: var(--martia-accent-soft); color: var(--martia-accent-text); }
+.martia-modal--danger .martia-modal__icon { background: var(--martia-err-bg); color: var(--martia-err); }
+.martia-modal__title { flex: 1; min-width: 0; margin: 0; padding-top: 7px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.martia-modal__body { padding: 6px 24px 8px 76px; overflow: auto; font-size: 14px; line-height: 1.55; color: var(--martia-muted); }
+.martia-modal--plain .martia-modal__body { padding-left: 24px; }
+.martia-modal--plain .martia-modal__title { padding-top: 4px; }
+.martia-modal__foot { display: flex; justify-content: flex-end; gap: 10px; padding: 18px 24px 24px; }
+
+/* ---------- Tooltip ---------- */
+.martia-tip { position: relative; display: inline-flex; }
+.martia-tip__bubble { position: absolute; z-index: 20; width: max-content; max-width: 260px; padding: 9px 13px; border-radius: var(--martia-radius); background: var(--martia-ink); color: var(--martia-card); font-size: 12.5px; line-height: 1.45; font-weight: 500; opacity: 0; visibility: hidden; transition: opacity 0.15s; pointer-events: none; }
+.martia-tip:hover .martia-tip__bubble, .martia-tip:focus-within .martia-tip__bubble, .martia-tip__bubble--open { opacity: 1; visibility: visible; }
+.martia-tip--top .martia-tip__bubble { bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); }
+.martia-tip--bottom .martia-tip__bubble { top: calc(100% + 10px); left: 50%; transform: translateX(-50%); }
+.martia-tip--left .martia-tip__bubble { right: calc(100% + 10px); top: 50%; transform: translateY(-50%); }
+.martia-tip--right .martia-tip__bubble { left: calc(100% + 10px); top: 50%; transform: translateY(-50%); }
+
+/* ---------- Empty state ---------- */
+.martia-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 56px 24px; border: 1px solid var(--martia-line); border-radius: calc(var(--martia-radius) + 2px); background: var(--martia-card); }
+.martia-empty--compact { padding: 32px 24px; }
+.martia-empty__icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 10px; border-radius: calc(var(--martia-radius) + 4px); background: var(--martia-chip); color: var(--martia-muted); }
+.martia-empty__title { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.martia-empty__body { margin: 0; max-width: 380px; font-size: 13.5px; line-height: 1.55; color: var(--martia-muted); }
+.martia-empty__actions { display: flex; gap: 10px; margin-top: 16px; }

@@ -3,7 +3,7 @@ import {
   Accordion, Avatar, AvatarGroup, Badge, Banner, BannerAction, Breadcrumb, Button, ChangeList, Checkbox, CodeBlock, DataTable, DiffView, diffLines, Dropzone, EmptyState, Field, filterSpans,
   Icon, IconButton, Input, Menu, MethodBadge, Modal, Pagination, Progress, Radio, Segmented, Select, Sidebar, SidebarGroup, SidebarItem, Skeleton, Span, SpanInspector, SpanLegend, SpanTree,
   Spinner, StatCard, Stepper, Switch, Tabs, Textarea, ThemeProvider, ToastProvider, Toast, Tooltip, createTheme, useToast, type Column, type HttpMethod,
-} from '@martia/react';
+} from '@martia_es/react';
 
 const q = new URLSearchParams(location.search);
 const ALL = q.get('only');

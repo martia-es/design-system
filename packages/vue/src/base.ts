@@ -1,6 +1,6 @@
 import { computed, defineComponent, h, ref, useId, watch, onBeforeUnmount, Teleport, provide, inject, nextTick, type PropType, type VNode, type InjectionKey, type CSSProperties } from 'vue';
 import { PATHS } from './icon-paths';
-import { createTheme, type Theme, type Mode, type PresetName } from '@martia/css';
+import { createTheme, type Theme, type Mode, type PresetName } from '@martia_es/css';
 
 export { createTheme };
 export const cx = (...v: (string | false | null | undefined)[]) => v.filter(Boolean).join(' ');
@@ -20,7 +20,7 @@ export const ThemeProvider = defineComponent({
   },
 });
 
-/* ---------- Iconos (mismos trazos que @martia/react) ---------- */
+/* ---------- Iconos (mismos trazos que @martia_es/react) ---------- */
 export const Icon = defineComponent({
   name: 'MartiaIcon',
   props: { name: { type: String, required: true }, size: { type: Number, default: 18 }, strokeWidth: { type: Number, default: 1.7 } },

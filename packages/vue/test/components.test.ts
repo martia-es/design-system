@@ -6,7 +6,7 @@ import { Badge, Banner, Button, Field, Input, MethodBadge, Modal, Pagination, Pr
 
 enableAutoUnmount(afterEach);
 
-describe('@martia/vue', () => {
+describe('@martia_es/vue', () => {
   it('Button: variante, tamaño y loading', () => {
     const w = mount(Button, { props: { variant: 'outline', size: 'lg', loading: true }, slots: { default: 'Guardar' } });
     expect(w.classes()).toEqual(expect.arrayContaining(['martia-btn', 'martia-btn--outline', 'martia-btn--lg']));

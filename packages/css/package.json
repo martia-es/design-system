@@ -1,20 +1,36 @@
 {
-  "name": "@martia/css",
+  "name": "@martia_es/css",
   "version": "0.1.0",
   "description": "Tokens de diseño parametrizables y estilos martia-* para todas las herramientas.",
   "type": "module",
-  "sideEffects": ["*.css"],
-  "files": ["dist"],
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
     "./styles.css": "./dist/martia.css",
     "./themes.css": "./dist/themes.css",
     "./components.css": "./dist/components.css"
   },
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts --clean && node scripts/build-css.mjs"
+  },
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martia-es/design-system.git",
+    "directory": "packages/css"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -1,4 +1,4 @@
-// Generado a partir de @martia/react (mismos trazos). 20x20, trazo 1.7.
+// Generado a partir de @martia_es/react (mismos trazos). 20x20, trazo 1.7.
 export const PATHS: Record<string, string> = {
   chevD: 'M5 8l5 5 5-5', chevR: 'M8 5l5 5-5 5', chevU: 'M5 12l5-5 5 5', check: 'M4.5 10.5l3.5 3.5 7.5-8', x: 'M5 5l10 10M15 5L5 15', plus: 'M10 4.5v11M4.5 10h11',
   search: 'M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM13.2 13.2l3.3 3.3', copy: 'M7.5 7.5h8v8h-8zM12.5 7.5v-2h-8v8h2', dots: 'M4.5 10h.01M10 10h.01M15.5 10h.01',

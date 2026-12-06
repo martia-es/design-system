@@ -9,12 +9,12 @@ const dist = join(root, 'dist');
 mkdirSync(dist, { recursive: true });
 
 const banner = (t) => `/* ${t} — generado, no editar a mano */\n`;
-const themes = banner('@martia/css · temas') + Object.entries(presets).map(([name, input]) => themeToCss(name, createTheme(input))).join('\n\n') + '\n';
+const themes = banner('@martia_es/css · temas') + Object.entries(presets).map(([name, input]) => themeToCss(name, createTheme(input))).join('\n\n') + '\n';
 
 const dir = join(root, 'src/components');
 const comps = readdirSync(dir).filter((f) => f.endsWith('.css')).sort();
 const base = readFileSync(join(root, 'src/base.css'), 'utf8');
-const components = banner('@martia/css · componentes') + base + '\n' + comps.map((f) => `/* ${f} */\n` + readFileSync(join(dir, f), 'utf8')).join('\n');
+const components = banner('@martia_es/css · componentes') + base + '\n' + comps.map((f) => `/* ${f} */\n` + readFileSync(join(dir, f), 'utf8')).join('\n');
 
 writeFileSync(join(dist, 'themes.css'), themes);
 writeFileSync(join(dist, 'components.css'), components);

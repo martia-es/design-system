@@ -1,15 +1,38 @@
 {
-  "name": "@martia/vue",
+  "name": "@martia_es/vue",
   "version": "0.1.0",
   "description": "Componentes Vue 3 de la librería de diseño (MemTrace).",
   "type": "module",
   "sideEffects": false,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "scripts": { "build": "tsup src/index.ts --format esm --dts --clean --external vue --external @martia/css" },
-  "peerDependencies": { "@martia/css": "^0.1.0", "vue": "^3.4" },
-  "devDependencies": { "@martia/css": "*" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean --external vue --external @martia_es/css"
+  },
+  "peerDependencies": {
+    "@martia_es/css": "^0.1.0",
+    "vue": "^3.4"
+  },
+  "devDependencies": {
+    "@martia_es/css": "*"
+  },
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martia-es/design-system.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

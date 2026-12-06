@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, type CSSProperties, type ElementType, type ReactNode } from 'react';
-import { createTheme, type Theme, type Mode, type PresetName } from '@martia/css';
+import { createTheme, type Theme, type Mode, type PresetName } from '@martia_es/css';
 import { cx } from './utils';
 
 export interface ThemeScope { className: string; style?: CSSProperties }
@@ -8,7 +8,7 @@ const Ctx = createContext<ThemeScope>({ className: '' });
 export const useThemeScope = (): ThemeScope => useContext(Ctx);
 
 export interface ThemeProviderProps {
-  /** Nombre de un tema incluido en @martia/css (`mason`, `memtrace`) o un tema calculado con `createTheme`. */
+  /** Nombre de un tema incluido en @martia_es/css (`mason`, `memtrace`) o un tema calculado con `createTheme`. */
   theme: PresetName | Theme;
   mode?: Mode;
   as?: ElementType;

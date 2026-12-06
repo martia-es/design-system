@@ -5,10 +5,10 @@
   "type": "module",
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
-    "build": "npm run build -w @martia/css && npm run build -w @martia/react && npm run build -w @martia/vue",
+    "build": "npm run build -w @martia_es/css && npm run build -w @martia_es/react && npm run build -w @martia_es/vue",
     "test": "vitest run",
     "typecheck": "tsc -p packages/react --noEmit && tsc -p packages/css --noEmit",
-    "dev": "npm run dev -w @martia/preview"
+    "dev": "npm run dev -w @martia_es/preview"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.0",

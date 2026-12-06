@@ -1,8 +1,8 @@
 {
-  "name": "@martia/preview",
+  "name": "@martia_es/preview",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
-  "dependencies": { "@martia/css": "*", "@martia/react": "*" }
+  "dependencies": { "@martia_es/css": "*", "@martia_es/react": "*" }
 }

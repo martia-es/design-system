@@ -1,4 +1,4 @@
-// Lógica pura copiada de @martia/react (sin dependencias de framework).
+// Lógica pura copiada de @martia_es/react (sin dependencias de framework).
 export type CodeLang = 'json' | 'yaml' | 'http' | 'text';
 type Tok = [string, 'k' | 's' | 'n' | 'b' | 'p' | 'c' | 'x'];
 const VALUE = /("(?:[^"\\]|\\.)*")|(-?\d+(?:\.\d+)?\b)|\b(true|false|null)\b|([{}\[\],:])|([^"\d{}\[\],:\s-][^{}\[\],:]*)|(\s+|-)/g;

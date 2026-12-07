@@ -14,7 +14,8 @@ export interface BannerProps {
   tone?: Severity;
   /** `subtle`: blanco con borde, color solo en el icono. `tinted`: fondo suave. */
   appearance?: 'subtle' | 'tinted';
-  title: ReactNode;
+  /** Opcional: sin título, el texto va directamente en el cuerpo. */
+  title?: ReactNode;
   children?: ReactNode;
   actions?: ReactNode;
   onDismiss?: () => void;
@@ -25,7 +26,7 @@ export function Banner({ tone = 'info', appearance = 'subtle', title, children, 
     <div role={tone === 'err' ? 'alert' : 'status'} className={cx('martia-banner', SEV_CLASS[tone] && `martia-banner--${SEV_CLASS[tone]}`, appearance === 'tinted' && 'martia-banner--tinted', className)}>
       <span className="martia-banner__icon"><Icon name={SEV_ICON[tone]} size={20} /></span>
       <div className="martia-banner__main">
-        <span className="martia-banner__title">{title}</span>
+        {title != null && <span className="martia-banner__title">{title}</span>}
         {children && <span className="martia-banner__body">{children}</span>}
         {actions && <div className="martia-banner__actions">{actions}</div>}
       </div>

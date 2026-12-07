@@ -73,8 +73,8 @@ export const Badge = defineComponent({
 const METHOD_TONE: Record<string, Tone> = { GET: 'ok', POST: 'accent', PUT: 'warn', PATCH: 'neutral', DELETE: 'err' };
 export const MethodBadge = defineComponent({
   name: 'MartiaMethodBadge',
-  props: { method: { type: String as PropType<'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'>, required: true } },
-  setup: (p) => () => h(Badge, { tone: METHOD_TONE[p.method], dot: true }, () => p.method),
+  props: { method: { type: String, required: true } },
+  setup: (p) => () => h(Badge, { tone: METHOD_TONE[p.method.toUpperCase()] ?? 'neutral', dot: true }, () => p.method),
 });
 
 export const Card = defineComponent({ name: 'MartiaCard', props: { flush: Boolean }, setup: (p, { slots }) => () => h('div', { class: cx('martia-card', p.flush && 'martia-card--flush') }, slots.default?.()) });
@@ -150,11 +150,11 @@ export const Segmented = defineComponent({
 export type Severity = 'info' | 'ok' | 'warn' | 'err';
 export const Banner = defineComponent({
   name: 'MartiaBanner',
-  props: { tone: { type: String as PropType<Severity>, default: 'info' }, appearance: { type: String as PropType<'subtle' | 'tinted'>, default: 'subtle' }, title: { type: String, required: true }, dismissible: Boolean },
+  props: { tone: { type: String as PropType<Severity>, default: 'info' }, appearance: { type: String as PropType<'subtle' | 'tinted'>, default: 'subtle' }, title: String, dismissible: Boolean },
   emits: ['dismiss'],
   setup: (p, { slots, emit }) => () => h('div', { role: p.tone === 'err' ? 'alert' : 'status', class: cx('martia-banner', p.tone !== 'info' && `martia-banner--${p.tone}`, p.appearance === 'tinted' && 'martia-banner--tinted') }, [
     h('span', { class: 'martia-banner__icon' }, [h(Icon, { name: p.tone, size: 20 })]),
-    h('div', { class: 'martia-banner__main' }, [h('span', { class: 'martia-banner__title' }, p.title), slots.default && h('span', { class: 'martia-banner__body' }, slots.default()), slots.actions && h('div', { class: 'martia-banner__actions' }, slots.actions())]),
+    h('div', { class: 'martia-banner__main' }, [p.title != null && h('span', { class: 'martia-banner__title' }, p.title), slots.default && h('span', { class: 'martia-banner__body' }, slots.default()), slots.actions && h('div', { class: 'martia-banner__actions' }, slots.actions())]),
     p.dismissible && h(IconButton, { label: 'Cerrar aviso', icon: 'x', size: 'sm', onClick: () => emit('dismiss') })]),
 });
 export const Skeleton = defineComponent({

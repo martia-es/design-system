@@ -102,3 +102,4 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--martia-ink)
 .martia-change:first-child { border-top: 0; }
 .martia-change__path { font: 600 13px var(--martia-mono); color: var(--martia-ink); }
 .martia-change__desc { font-size: 13.5px; color: var(--martia-muted); margin-top: 4px; }
+.martia-badge.martia-mono { font-family: var(--martia-mono); }

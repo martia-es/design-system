@@ -8,7 +8,7 @@ import { Pagination } from './navigation';
 
 /* ---------- Badge ---------- */
 export type Tone = 'neutral' | 'accent' | 'ok' | 'warn' | 'err';
-export interface BadgeProps {
+export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children' | 'className'> {
   tone?: Tone;
   /** `soft`: fondo tenue. `outline`: texto neutro, color solo en el punto. `solid`: relleno. */
   appearance?: 'soft' | 'outline' | 'solid';
@@ -17,9 +17,9 @@ export interface BadgeProps {
   className?: string;
   children: ReactNode;
 }
-export function Badge({ tone = 'neutral', appearance = 'soft', size = 'md', dot = false, className, children }: BadgeProps) {
+export function Badge({ tone = 'neutral', appearance = 'soft', size = 'md', dot = false, className, children, ...rest }: BadgeProps) {
   return (
-    <span className={cx('martia-badge', `martia-badge--${tone}`, appearance !== 'soft' && `martia-badge--${appearance}`, size !== 'md' && `martia-badge--${size}`, className)}>
+    <span {...rest} className={cx('martia-badge', `martia-badge--${tone}`, appearance !== 'soft' && `martia-badge--${appearance}`, size !== 'md' && `martia-badge--${size}`, className)}>
       {dot && <span className="martia-badge__dot" aria-hidden="true" />}
       {children}
     </span>
@@ -27,10 +27,11 @@ export function Badge({ tone = 'neutral', appearance = 'soft', size = 'md', dot 
 }
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-const METHOD_TONE: Record<HttpMethod, Tone> = { GET: 'ok', POST: 'accent', PUT: 'warn', PATCH: 'neutral', DELETE: 'err' };
+const METHOD_TONE: Record<string, Tone> = { GET: 'ok', POST: 'accent', PUT: 'warn', PATCH: 'neutral', DELETE: 'err' };
 /** Método HTTP: es un Badge con el tono que le corresponde. */
-export function MethodBadge({ method, ...rest }: { method: HttpMethod } & Omit<BadgeProps, 'tone' | 'children'>) {
-  return <Badge tone={METHOD_TONE[method]} dot {...rest}>{method}</Badge>;
+/** Los métodos fuera de los cinco habituales (HEAD, OPTIONS…) salen en tono neutro. */
+export function MethodBadge({ method, ...rest }: { method: HttpMethod | (string & {}) } & Omit<BadgeProps, 'tone' | 'children'>) {
+  return <Badge tone={METHOD_TONE[method.toUpperCase()] ?? 'neutral'} dot {...rest}>{method}</Badge>;
 }
 
 /* ---------- Card · StatCard ---------- */

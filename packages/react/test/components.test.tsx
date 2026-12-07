@@ -407,3 +407,17 @@ describe('buttonClass', () => {
     expect(container.querySelector('button')!.className).toBe(buttonClass({ variant: 'outline', size: 'sm', className: 'grow' }));
   });
 });
+
+describe('Banner sin título y MethodBadge con métodos extra', () => {
+  it('Banner sin título no deja un hueco', () => {
+    const { container } = render(<Banner>Solo cuerpo</Banner>);
+    expect(container.querySelector('.martia-banner__title')).toBeNull();
+    expect(container.textContent).toContain('Solo cuerpo');
+  });
+  it('MethodBadge: HEAD/OPTIONS y minúsculas caen en neutro o su tono', () => {
+    const { rerender } = render(<MethodBadge method="OPTIONS" />);
+    expect(screen.getByText('OPTIONS').className).toContain('martia-badge--neutral');
+    rerender(<MethodBadge method="get" />);
+    expect(screen.getByText('get').className).toContain('martia-badge--ok');
+  });
+});

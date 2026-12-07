@@ -97,3 +97,10 @@ describe('buttonClass', () => {
     expect(buttonClass()).toBe('martia-btn');
   });
 });
+
+describe('Banner sin título y MethodBadge con métodos extra (vue)', () => {
+  it('sin título no hay hueco; OPTIONS es neutro', () => {
+    expect(mount(Banner, { slots: { default: 'Solo cuerpo' } }).find('.martia-banner__title').exists()).toBe(false);
+    expect(mount(MethodBadge, { props: { method: 'OPTIONS' } }).classes()).toContain('martia-badge--neutral');
+  });
+});

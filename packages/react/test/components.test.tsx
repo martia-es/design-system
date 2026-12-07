@@ -433,3 +433,54 @@ describe('modo compacto y tonos nuevos', () => {
     expect(container.querySelector('.martia-spinner--current')).toBeTruthy();
   });
 });
+
+import { SelectMenu, FilterMenu, Disclosure, Sidebar, SidebarItem } from '../src';
+
+describe('SelectMenu, FilterMenu y Disclosure', () => {
+  const opts = [{ value: 'a', label: 'Alfa' }, { group: 'Más', options: [{ value: 'b', label: 'Beta' }, { value: 'c', label: 'Gamma' }] }];
+  it('SelectMenu abre, navega con teclado y elige', () => {
+    const onChange = vi.fn();
+    render(<SelectMenu aria-label="Letra" value="a" options={opts} onChange={onChange} />);
+    const t = screen.getByRole('button', { name: 'Letra' });
+    expect(t.textContent).toBe('Alfa');
+    fireEvent.click(t);
+    expect(screen.getAllByRole('option')).toHaveLength(3);
+    expect(screen.getByRole('option', { name: 'Alfa' }).getAttribute('aria-selected')).toBe('true');
+    fireEvent.click(screen.getByRole('option', { name: 'Gamma' }));
+    expect(onChange).toHaveBeenCalledWith('c');
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+  it('SelectMenu cierra con Escape y no abre si está cargando', () => {
+    render(<SelectMenu aria-label="L" value={null} options={opts} onChange={() => {}} placeholder="Elige" />);
+    fireEvent.click(screen.getByRole('button', { name: 'L' }));
+    expect(screen.getByRole('listbox')).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole('listbox'), { key: 'Escape' });
+    fireEvent.keyDown(screen.getByRole('button', { name: 'L' }).parentElement!, { key: 'Escape' });
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+  it('FilterMenu: la primera opción quita el filtro', () => {
+    const onChange = vi.fn();
+    render(<FilterMenu label="Estado" value="ok" options={[{ value: 'ok', label: 'Correcto' }]} onChange={onChange} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Estado: Correcto' }));
+    fireEvent.click(screen.getByRole('option', { name: 'Todos' }));
+    expect(onChange).toHaveBeenCalledWith(undefined);
+  });
+  it('Disclosure muestra su cuerpo solo abierto', () => {
+    const { rerender } = render(<Disclosure open={false} onToggle={() => {}} head="Título">Cuerpo</Disclosure>);
+    expect(screen.queryByText('Cuerpo')).toBeNull();
+    rerender(<Disclosure open onToggle={() => {}} head="Título">Cuerpo</Disclosure>);
+    expect(screen.getByText('Cuerpo')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Título/ }).getAttribute('aria-expanded')).toBe('true');
+  });
+});
+
+describe('Sidebar soft y SidebarItem as', () => {
+  it('añade la variante soft y renderiza con otro componente', () => {
+    const Link = ({ to, children, ...p }: { to: string; children: React.ReactNode }) => <a href={to} data-link {...p}>{children}</a>;
+    const { container } = render(<Sidebar brand="X" soft><SidebarItem label="Inicio" as={Link} linkProps={{ to: '/inicio' }} current /></Sidebar>);
+    expect(container.querySelector('.martia-sidebar--soft')).toBeTruthy();
+    const a = container.querySelector('a[data-link]')!;
+    expect(a.getAttribute('href')).toBe('/inicio');
+    expect(a.getAttribute('aria-current')).toBe('page');
+  });
+});

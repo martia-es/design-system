@@ -1,4 +1,4 @@
-import { cloneVNode, computed, defineComponent, h, inject, nextTick, onBeforeUnmount, provide, ref, Teleport, useId, watch, type InjectionKey, type PropType } from 'vue';
+import { cloneVNode, computed, defineComponent, h, inject, nextTick, onBeforeUnmount, provide, ref, Teleport, useId, watch, type Component, type InjectionKey, type PropType } from 'vue';
 import { Badge, Button, Icon, IconButton, Input, Select, Skeleton, EmptyState, Pagination, ScopeKey, cx } from './base';
 import { diffLines, filterSpans, formatDuration, KIND_LABEL, tokenize, type CodeLang, type DiffLine, type Span, type SpanKind } from './logic';
 
@@ -105,20 +105,21 @@ export const Stepper = defineComponent({
 /* ---------- Sidebar ---------- */
 export const Sidebar = defineComponent({
   name: 'MartiaSidebar',
-  props: { brand: { type: String, required: true }, collapsed: Boolean, compact: Boolean, collapsible: Boolean, label: { type: String, default: 'Navegación principal' } },
+  props: { brand: { type: String, required: true }, collapsed: Boolean, compact: Boolean, soft: Boolean, collapsible: Boolean, label: { type: String, default: 'Navegación principal' } },
   emits: ['update:collapsed'],
-  setup: (p, { slots, emit }) => () => h('nav', { 'aria-label': p.label, class: cx('martia-sidebar', p.collapsed && 'martia-sidebar--collapsed', p.compact && 'martia-sidebar--compact') }, [
+  setup: (p, { slots, emit }) => () => h('nav', { 'aria-label': p.label, class: cx('martia-sidebar', p.collapsed && 'martia-sidebar--collapsed', p.compact && 'martia-sidebar--compact', p.soft && 'martia-sidebar--soft') }, [
     h('div', { class: 'martia-sidebar__head' }, [h('span', { class: 'martia-sidebar__brand' }, [h('span', { class: 'martia-sidebar__logo', 'aria-hidden': 'true' }, slots.logo ? slots.logo() : p.brand.slice(0, 1)), h('span', { class: 'martia-sidebar__brand-name' }, p.brand)]),
       p.collapsible && h('button', { type: 'button', class: 'martia-icon-btn', 'aria-label': p.collapsed ? 'Expandir barra lateral' : 'Contraer barra lateral', 'aria-expanded': !p.collapsed, onClick: () => emit('update:collapsed', !p.collapsed) }, [h(Icon, { name: 'sidebar' })])]),
     slots.default?.(), h('div', { class: 'martia-sidebar__spacer' }), slots.footer && h('div', { class: 'martia-sidebar__foot' }, slots.footer())]),
 });
 export const SidebarItem = defineComponent({
   name: 'MartiaSidebarItem',
-  props: { label: { type: String, required: true }, icon: String, count: [Number, String], current: Boolean, href: String, expanded: { type: Boolean, default: undefined }, sub: Boolean },
+  props: { label: { type: String, required: true }, icon: String, count: [Number, String], current: Boolean, href: String, expanded: { type: Boolean, default: undefined }, sub: Boolean, as: [String, Object] as PropType<string | Component>, linkProps: Object as PropType<Record<string, unknown>> },
   emits: ['click'],
   setup: (p, { emit }) => () => {
     const body = [p.icon && !p.sub && h('span', { class: 'martia-nav__icon' }, [h(Icon, { name: p.icon, size: 19 })]), h('span', { class: 'martia-nav__label' }, p.label), p.count != null && h('span', { class: 'martia-nav__count' }, String(p.count)), p.expanded != null && h(Icon, { name: 'chevD', size: 16, class: 'martia-nav__chev' })];
     const common = { class: cx('martia-nav__item', p.sub && 'martia-nav__sub'), 'aria-current': p.current ? 'page' : undefined, 'aria-label': p.label, title: p.label, onClick: () => emit('click') };
+    if (p.as) return h(p.as as never, { ...p.linkProps, ...common }, () => body);
     return p.href ? h('a', { ...common, href: p.href }, body) : h('button', { ...common, type: 'button', 'aria-expanded': p.expanded }, body);
   },
 });

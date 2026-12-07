@@ -52,7 +52,7 @@ export const IconButton = defineComponent({
 
 export const Spinner = defineComponent({
   name: 'MartiaSpinner',
-  props: { variant: { type: String as PropType<'trazas' | 'ring' | 'dots'>, default: 'trazas' }, size: { type: String as PropType<'sm' | 'md' | 'lg'>, default: 'md' }, tone: { type: String as PropType<'accent' | 'ink' | 'muted' | 'current'>, default: 'accent' }, label: String },
+  props: { variant: { type: String as PropType<'trazas' | 'ring' | 'dots'>, default: 'trazas' }, size: { type: String as PropType<'sm' | 'md' | 'lg'>, default: 'md' }, tone: { type: String as PropType<'accent' | 'ink' | 'muted' | 'current' | 'brand'>, default: 'accent' }, label: String },
   setup: (p) => () => h('span', { role: 'status', 'aria-label': p.label ? undefined : 'Cargando', class: cx('martia-spinner', p.size !== 'md' && `martia-spinner--${p.size}`, p.tone !== 'accent' && `martia-spinner--${p.tone}`) }, [
     p.variant === 'ring' && h('span', { class: 'martia-spinner__ring' }),
     p.variant === 'dots' && h('span', { class: 'martia-spinner__dots' }, [h('i'), h('i'), h('i')]),

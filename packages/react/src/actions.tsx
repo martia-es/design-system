@@ -51,7 +51,7 @@ export interface SpinnerProps {
   /** `trazas` es el logo animado de MemTrace; `ring` y `dots` son neutros. */
   variant?: 'trazas' | 'ring' | 'dots';
   size?: Size3;
-  tone?: 'accent' | 'ink' | 'muted' | 'current';
+  tone?: 'accent' | 'ink' | 'muted' | 'current' | 'brand';
   /** Texto visible junto al spinner. Si no lo hay, se anuncia «Cargando». */
   label?: string;
   className?: string;

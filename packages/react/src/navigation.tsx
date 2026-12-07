@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactElement, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ElementType, type KeyboardEvent, type ReactElement, type ReactNode } from 'react';
 import { cx } from './utils';
 import { Icon, type IconName } from './icons';
 import { Button } from './actions';
@@ -186,14 +186,16 @@ export interface SidebarProps {
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
   compact?: boolean;
+  /** Variante suave: texto atenuado y acento tenue en el elemento activo. */
+  soft?: boolean;
   /** Pie (usuario, entorno…). */
   footer?: ReactNode;
   children: ReactNode;
   'aria-label'?: string;
 }
-export function Sidebar({ brand, logo, collapsed, onCollapsedChange, compact, footer, children, ...rest }: SidebarProps) {
+export function Sidebar({ brand, logo, collapsed, onCollapsedChange, compact, soft, footer, children, ...rest }: SidebarProps) {
   return (
-    <nav aria-label={rest['aria-label'] ?? 'Navegación principal'} className={cx('martia-sidebar', collapsed && 'martia-sidebar--collapsed', compact && 'martia-sidebar--compact')}>
+    <nav aria-label={rest['aria-label'] ?? 'Navegación principal'} className={cx('martia-sidebar', collapsed && 'martia-sidebar--collapsed', compact && 'martia-sidebar--compact', soft && 'martia-sidebar--soft')}>
       <div className="martia-sidebar__head">
         <span className="martia-sidebar__brand"><span className="martia-sidebar__logo" aria-hidden="true">{logo ?? brand.slice(0, 1)}</span><span className="martia-sidebar__brand-name">{brand}</span></span>
         {onCollapsedChange && <button type="button" className="martia-icon-btn" aria-label={collapsed ? 'Expandir barra lateral' : 'Contraer barra lateral'} aria-expanded={!collapsed} onClick={() => onCollapsedChange(!collapsed)}><Icon name="sidebar" /></button>}
@@ -204,8 +206,8 @@ export function Sidebar({ brand, logo, collapsed, onCollapsedChange, compact, fo
     </nav>
   );
 }
-export interface SidebarItemProps { label: string; icon?: IconName | ReactNode; count?: number | string; current?: boolean; href?: string; onClick?: () => void; /** Si es booleano, el elemento abre/cierra un submenú. */ expanded?: boolean; sub?: boolean }
-export function SidebarItem({ label, icon, count, current, href, onClick, expanded, sub }: SidebarItemProps) {
+export interface SidebarItemProps { label: string; icon?: IconName | ReactNode; count?: number | string; current?: boolean; href?: string; onClick?: () => void; /** Si es booleano, el elemento abre/cierra un submenú. */ expanded?: boolean; sub?: boolean; /** Renderiza el elemento con otro componente (p. ej. `NavLink` de un router); `linkProps` se le pasa tal cual. */ as?: ElementType; linkProps?: Record<string, unknown> }
+export function SidebarItem({ label, icon, count, current, href, onClick, expanded, sub, as: As, linkProps }: SidebarItemProps) {
   const cls = cx('martia-nav__item', sub && 'martia-nav__sub');
   const body = (
     <>
@@ -215,6 +217,7 @@ export function SidebarItem({ label, icon, count, current, href, onClick, expand
       {expanded != null && <Icon name="chevD" size={16} className="martia-nav__chev" />}
     </>
   );
+  if (As) return <As {...linkProps} className={cls} aria-current={current ? 'page' : undefined} aria-label={label} title={label} onClick={onClick}>{body}</As>;
   return href ? <a className={cls} href={href} aria-current={current ? 'page' : undefined} aria-label={label} title={label} onClick={onClick}>{body}</a>
     : <button type="button" className={cls} aria-current={current ? 'page' : undefined} aria-expanded={expanded} aria-label={label} title={label} onClick={onClick}>{body}</button>;
 }

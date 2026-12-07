@@ -1,6 +1,6 @@
 {
   "name": "@martia_es/react",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Componentes React de la librería de diseño (Mason y otras herramientas).",
   "type": "module",
   "sideEffects": false,
@@ -20,7 +20,7 @@
     "build": "tsup src/index.ts --format esm --dts --clean --external react --external react-dom --external @martia_es/css"
   },
   "peerDependencies": {
-    "@martia_es/css": "^0.2.0",
+    "@martia_es/css": "^0.3.0",
     "react": "^18 || ^19",
     "react-dom": "^18 || ^19"
   },

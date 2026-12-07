@@ -116,3 +116,40 @@ describe('modo compacto y tonos nuevos', () => {
     expect(mount(Spinner, { props: { tone: 'current' } }).classes()).toContain('martia-spinner--current');
   });
 });
+
+import { SelectMenu, FilterMenu, Disclosure } from '../src';
+
+describe('SelectMenu, FilterMenu y Disclosure', () => {
+  const opts = [{ value: 'a', label: 'Alfa' }, { group: 'Más', options: [{ value: 'b', label: 'Beta' }, { value: 'c', label: 'Gamma' }] }];
+  it('SelectMenu abre, muestra grupos y emite al elegir', async () => {
+    const w = mount(SelectMenu, { props: { modelValue: 'a', options: opts }, attrs: { 'aria-label': 'Letra' }, attachTo: document.body });
+    const t = w.get('button.martia-sm__trigger');
+    expect(t.text()).toBe('Alfa');
+    await t.trigger('click');
+    expect(document.querySelectorAll('[role="option"]').length).toBe(3);
+    expect(document.querySelector('[role="option"][aria-selected="true"]')?.textContent).toContain('Alfa');
+    (document.querySelectorAll('[role="option"]')[2] as HTMLElement).click();
+    await nextTick();
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['c']);
+    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    w.unmount();
+  });
+  it('FilterMenu: la primera opción quita el filtro', async () => {
+    const w = mount(FilterMenu, { props: { label: 'Estado', modelValue: 'ok', options: [{ value: 'ok', label: 'Correcto' }] }, attachTo: document.body });
+    expect(w.get('button').attributes('aria-label')).toBe('Estado: Correcto');
+    await w.get('button').trigger('click');
+    (document.querySelectorAll('[role="option"]')[0] as HTMLElement).click();
+    await nextTick();
+    expect(w.emitted('update:modelValue')?.[0]).toEqual([undefined]);
+    w.unmount();
+  });
+  it('Disclosure muestra su cuerpo solo abierto', async () => {
+    const w = mount(Disclosure, { props: { open: false }, slots: { head: () => 'Título', default: () => 'Cuerpo' } });
+    expect(w.text()).not.toContain('Cuerpo');
+    await w.setProps({ open: true });
+    expect(w.text()).toContain('Cuerpo');
+    expect(w.get('button').attributes('aria-expanded')).toBe('true');
+    await w.get('button').trigger('click');
+    expect(w.emitted('toggle')).toBeTruthy();
+  });
+});

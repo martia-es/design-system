@@ -1,0 +1,41 @@
+/* SelectMenu / FilterMenu / Disclosure: listbox propio (teclado, grupos, pie), filtro con menú y bloque plegable. */
+.martia-sm { position: relative; display: block; width: 100%; min-width: 0; }
+.martia-sm--inline { display: inline-block; width: auto; }
+.martia-sm__trigger { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; cursor: pointer; }
+.martia-sm__trigger:disabled { cursor: not-allowed; opacity: 0.55; }
+.martia-sm__trigger.is-empty .martia-sm__value { color: var(--martia-faint); }
+.martia-sm__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.martia-sm--sm .martia-sm__trigger { height: 30px; font-size: 12px; }
+.martia-sm__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--martia-ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--martia-ok) 18%, transparent); }
+
+/* El menú es fixed: ningún contenedor con scroll u overflow (modal, tarjeta) lo recorta. */
+.martia-sm__menu { position: fixed; z-index: 1100; top: auto; right: auto; left: 0; min-width: 0; overflow-y: auto; overscroll-behavior: contain; }
+.martia-sm__menu .martia-menu__item { font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
+.martia-sm__check { flex: none; margin-left: auto; color: var(--martia-accent); }
+.martia-sm__loading { display: flex; align-items: center; gap: 10px; padding: 10px; color: var(--martia-muted); font-size: 13px; }
+.martia-sm__empty { padding: 10px; color: var(--martia-muted); font-size: 13px; }
+.martia-sm__footer { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--martia-line); }
+
+/* Filtro con menú: chip con etiqueta + valor */
+.martia-filter--menu { width: auto; }
+.martia-filter__key { color: var(--martia-muted); font-weight: 600; }
+.martia-filter--menu.is-active { background: var(--martia-sel); border-color: var(--martia-accent); color: var(--martia-accent-text); }
+.martia-filter--menu.is-active .martia-filter__key { color: inherit; opacity: 0.8; }
+.martia-sm--inline .martia-sm__menu { min-width: 160px; }
+
+/* Disclosure: un bloque plegable suelto (el Accordion agrupa varios) */
+.martia-fold__head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.martia-fold__head:focus-visible { outline: none; box-shadow: var(--martia-ring); border-radius: var(--martia-radius-sm); }
+.martia-fold__grow { flex: 1; }
+.martia-fold__chev { flex: none; color: var(--martia-muted); font-weight: 600; width: 1em; text-align: center; }
+.martia-fold__body { margin-top: 8px; }
+
+/* Navegación lateral, variante suave: texto atenuado y acento tenue en el elemento activo */
+.martia-sidebar--soft .martia-nav__item { height: 36px; border-radius: var(--martia-radius-sm); color: var(--martia-muted); font-size: 13.5px; }
+.martia-sidebar--soft .martia-nav__item:hover { color: var(--martia-ink); }
+.martia-sidebar--soft .martia-nav__item[aria-current='page'] { background: var(--martia-accent-soft); color: var(--martia-accent-text); font-weight: 600; }
+.martia-sidebar--soft .martia-nav__item[aria-current='page'] .martia-nav__icon { color: inherit; }
+.martia-sidebar--soft .martia-nav__group { padding: 12px 12px 4px; font-size: 11.5px; color: var(--martia-faint); }
+
+/* Spinner con los colores de marca (turquesa del logo) */
+.martia-spinner--brand { --sp-color: var(--martia-brand, var(--martia-accent)); }

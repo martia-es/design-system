@@ -51,3 +51,7 @@ MemTrace: `-w @martia_es/vue` y `martia-vue-0.1.0.tgz`. Para cambiar el nombre o
 
 React: Button, IconButton, Spinner, Field/Input/Textarea/Select (nativo), Checkbox, Radio, Switch, Segmented, Dropzone, Badge+MethodBadge, Card, StatCard, Avatar(Group), DataTable, CodeBlock, DiffView, ChangeList, Banner, Skeleton, Progress, EmptyState, Tooltip, Modal, Toast, Tabs, Menu, Accordion, Stepper, Pagination, Breadcrumb, Sidebar, SpanTree/Legend/Inspector.
 Vue: mismos componentes que React, con v-model, slots y eventos (`cell-<columna>`, `actions` y `bulk` en DataTable).
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Martia

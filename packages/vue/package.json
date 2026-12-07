@@ -1,6 +1,6 @@
 {
   "name": "@martia_es/vue",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Componentes Vue 3 de la librería de diseño (MemTrace).",
   "type": "module",
   "sideEffects": false,
@@ -26,7 +26,7 @@
   "devDependencies": {
     "@martia_es/css": "*"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/martia-es/design-system.git",

@@ -1,6 +1,6 @@
 {
   "name": "@martia_es/react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Componentes React de la librería de diseño (Mason y otras herramientas).",
   "type": "module",
   "sideEffects": false,

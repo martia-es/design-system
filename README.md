@@ -39,6 +39,10 @@ npm i ../design-system/martia-css-0.1.0.tgz ../design-system/martia-react-0.1.0.
 ```
 MemTrace: `-w @martia_es/vue` y `martia-vue-0.1.0.tgz`. Para cambiar el nombre otra vez, busca y reemplaza `@martia_es/` y `martia-`.
 
+## Botones que no son `<button>`
+
+`buttonClass({ variant, size, shape })` devuelve las clases de `Button` para `<a>`, `<Link>` o `<RouterLink>`; está en `@martia_es/react` y `@martia_es/vue` (desde 0.2.0).
+
 ## Desarrollo
 
 `npm run build` · `npm test` · `npm run dev` (previsualización en :5199; `?theme=mason|memtrace|custom&mode=dark&only=table`).

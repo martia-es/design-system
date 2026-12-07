@@ -88,3 +88,12 @@ describe('@martia_es/vue', () => {
     expect(w.attributes('style')).toContain('--martia-accent');
   });
 });
+
+import { buttonClass } from '../src';
+describe('buttonClass', () => {
+  it('coincide con las clases de Button', () => {
+    const w = mount(Button, { props: { variant: 'ghost', size: 'sm', shape: 'pill' } });
+    expect(w.attributes('class')).toBe(buttonClass({ variant: 'ghost', size: 'sm', shape: 'pill' }));
+    expect(buttonClass()).toBe('martia-btn');
+  });
+});

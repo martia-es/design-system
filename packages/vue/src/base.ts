@@ -28,13 +28,18 @@ export const Icon = defineComponent({
 });
 
 /* ---------- Acciones ---------- */
+export type ButtonVariant = 'primary' | 'soft' | 'outline' | 'ghost' | 'danger';
+/** Clases de un botón para `<RouterLink>` o `<a>`: `<RouterLink :class="buttonClass({ variant: 'outline' })" to="/x">`. */
+export const buttonClass = ({ variant = 'primary', size = 'md', shape = 'rounded', className }: { variant?: ButtonVariant; size?: 'sm' | 'md' | 'lg'; shape?: 'rounded' | 'pill'; className?: string } = {}): string =>
+  cx('martia-btn', variant !== 'primary' && `martia-btn--${variant}`, size !== 'md' && `martia-btn--${size}`, shape === 'pill' && 'martia-btn--pill', className);
+
 export const Button = defineComponent({
   name: 'MartiaButton',
   props: { variant: { type: String as PropType<'primary' | 'soft' | 'outline' | 'ghost' | 'danger'>, default: 'primary' }, size: { type: String as PropType<'sm' | 'md' | 'lg'>, default: 'md' },
     shape: { type: String as PropType<'rounded' | 'pill'>, default: 'rounded' }, loading: Boolean, disabled: Boolean, type: { type: String, default: 'button' } },
   setup(p, { slots }) {
     return () => h('button', { type: p.type, disabled: p.disabled || p.loading, 'aria-busy': p.loading || undefined,
-      class: cx('martia-btn', p.variant !== 'primary' && `martia-btn--${p.variant}`, p.size !== 'md' && `martia-btn--${p.size}`, p.shape === 'pill' && 'martia-btn--pill') },
+      class: buttonClass({ variant: p.variant, size: p.size, shape: p.shape }) },
       [p.loading ? h('span', { class: 'martia-btn__spinner', 'aria-hidden': 'true' }) : slots.leading?.(), slots.default?.(), slots.trailing?.()]);
   },
 });

@@ -397,3 +397,13 @@ describe('ThemeProvider', () => {
     expect(el.className).toContain('martia-dark');
   });
 });
+
+import { buttonClass } from '../src';
+describe('buttonClass', () => {
+  it('compone las mismas clases que Button, para <a> y <Link>', () => {
+    expect(buttonClass()).toBe('martia-btn');
+    expect(buttonClass({ variant: 'outline', size: 'sm', className: 'grow' })).toBe('martia-btn martia-btn--outline martia-btn--sm grow');
+    const { container } = render(<Button variant="outline" size="sm" className="grow">x</Button>);
+    expect(container.querySelector('button')!.className).toBe(buttonClass({ variant: 'outline', size: 'sm', className: 'grow' }));
+  });
+});

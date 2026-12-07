@@ -5,6 +5,14 @@ import { Icon, type IconName } from './icons';
 export type ButtonVariant = 'primary' | 'soft' | 'outline' | 'ghost' | 'danger';
 export type Size3 = 'sm' | 'md' | 'lg';
 
+export interface ButtonClassOptions { variant?: ButtonVariant; size?: Size3; shape?: 'rounded' | 'pill'; className?: string }
+/**
+ * Clases de un botón para elementos que no son `<button>` (p. ej. `<Link>` del router o `<a>`).
+ * `<Link className={buttonClass({ variant: 'outline', size: 'sm' })} to="/x">`
+ */
+export const buttonClass = ({ variant = 'primary', size = 'md', shape = 'rounded', className }: ButtonClassOptions = {}): string =>
+  cx('martia-btn', variant !== 'primary' && `martia-btn--${variant}`, size !== 'md' && `martia-btn--${size}`, shape === 'pill' && 'martia-btn--pill', className)
+
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: Size3;
@@ -20,7 +28,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   { variant = 'primary', size = 'md', shape = 'rounded', loading, leadingIcon, trailingIcon, disabled, className, children, type = 'button', ...rest }, ref) {
   return (
     <button ref={ref} type={type} disabled={disabled || loading} aria-busy={loading || undefined}
-      className={cx('martia-btn', variant !== 'primary' && `martia-btn--${variant}`, size !== 'md' && `martia-btn--${size}`, shape === 'pill' && 'martia-btn--pill', className)} {...rest}>
+      className={buttonClass({ variant, size, shape, className })} {...rest}>
       {loading ? <span className="martia-btn__spinner" aria-hidden="true" /> : leadingIcon}
       {children}
       {trailingIcon}

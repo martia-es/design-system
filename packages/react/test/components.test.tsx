@@ -484,3 +484,8 @@ describe('Sidebar soft y SidebarItem as', () => {
     expect(a.getAttribute('aria-current')).toBe('page');
   });
 });
+
+it('Sidebar rail añade su variante', () => {
+  const { container } = render(<Sidebar brand="X" rail><SidebarItem label="A" /></Sidebar>);
+  expect(container.querySelector('.martia-sidebar--rail')).toBeTruthy();
+});

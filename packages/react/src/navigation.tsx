@@ -188,14 +188,16 @@ export interface SidebarProps {
   compact?: boolean;
   /** Variante suave: texto atenuado y acento tenue en el elemento activo. */
   soft?: boolean;
+  /** Variante «rail»: columna a ras del borde, sin tarjeta flotante (marco de aplicación). */
+  rail?: boolean;
   /** Pie (usuario, entorno…). */
   footer?: ReactNode;
   children: ReactNode;
   'aria-label'?: string;
 }
-export function Sidebar({ brand, logo, collapsed, onCollapsedChange, compact, soft, footer, children, ...rest }: SidebarProps) {
+export function Sidebar({ brand, logo, collapsed, onCollapsedChange, compact, soft, rail, footer, children, ...rest }: SidebarProps) {
   return (
-    <nav aria-label={rest['aria-label'] ?? 'Navegación principal'} className={cx('martia-sidebar', collapsed && 'martia-sidebar--collapsed', compact && 'martia-sidebar--compact', soft && 'martia-sidebar--soft')}>
+    <nav aria-label={rest['aria-label'] ?? 'Navegación principal'} className={cx('martia-sidebar', collapsed && 'martia-sidebar--collapsed', compact && 'martia-sidebar--compact', soft && 'martia-sidebar--soft', rail && 'martia-sidebar--rail')}>
       <div className="martia-sidebar__head">
         <span className="martia-sidebar__brand"><span className="martia-sidebar__logo" aria-hidden="true">{logo ?? brand.slice(0, 1)}</span><span className="martia-sidebar__brand-name">{brand}</span></span>
         {onCollapsedChange && <button type="button" className="martia-icon-btn" aria-label={collapsed ? 'Expandir barra lateral' : 'Contraer barra lateral'} aria-expanded={!collapsed} onClick={() => onCollapsedChange(!collapsed)}><Icon name="sidebar" /></button>}

@@ -37,5 +37,14 @@
 .martia-sidebar--soft .martia-nav__item[aria-current='page'] .martia-nav__icon { color: inherit; }
 .martia-sidebar--soft .martia-nav__group { padding: 12px 12px 4px; font-size: 11.5px; color: var(--martia-faint); }
 
+/* Variante «rail»: columna a ras del borde izquierdo (sin tarjeta flotante), para el marco de una aplicación */
+.martia-sidebar--rail { width: 240px; height: 100%; padding: 20px 12px 16px; overflow-y: auto; border: 0; border-right: 1px solid var(--martia-line); border-radius: 0; box-shadow: none; transition: width 0.18s; }
+.martia-sidebar--rail.martia-sidebar--collapsed { width: 60px; padding: 22px 8px 18px; }
+.martia-sidebar--rail .martia-sidebar__head { padding: 0 10px 26px; }
+.martia-sidebar--rail.martia-sidebar--collapsed .martia-sidebar__head { padding: 0 0 26px; align-items: center; }
+.martia-sidebar--rail .martia-sidebar__logo { width: 26px; height: 26px; background: none; overflow: hidden; }
+.martia-sidebar--rail .martia-sidebar__logo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: var(--martia-radius-sm); }
+.martia-sidebar--rail .martia-sidebar__foot { padding: 14px 0 0; border-top: 0; }
+
 /* Spinner con los colores de marca (turquesa del logo) */
 .martia-spinner--brand { --sp-color: var(--martia-brand, var(--martia-accent)); }

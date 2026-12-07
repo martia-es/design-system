@@ -105,9 +105,9 @@ export const Stepper = defineComponent({
 /* ---------- Sidebar ---------- */
 export const Sidebar = defineComponent({
   name: 'MartiaSidebar',
-  props: { brand: { type: String, required: true }, collapsed: Boolean, compact: Boolean, soft: Boolean, collapsible: Boolean, label: { type: String, default: 'Navegación principal' } },
+  props: { brand: { type: String, required: true }, collapsed: Boolean, compact: Boolean, soft: Boolean, rail: Boolean, collapsible: Boolean, label: { type: String, default: 'Navegación principal' } },
   emits: ['update:collapsed'],
-  setup: (p, { slots, emit }) => () => h('nav', { 'aria-label': p.label, class: cx('martia-sidebar', p.collapsed && 'martia-sidebar--collapsed', p.compact && 'martia-sidebar--compact', p.soft && 'martia-sidebar--soft') }, [
+  setup: (p, { slots, emit }) => () => h('nav', { 'aria-label': p.label, class: cx('martia-sidebar', p.collapsed && 'martia-sidebar--collapsed', p.compact && 'martia-sidebar--compact', p.soft && 'martia-sidebar--soft', p.rail && 'martia-sidebar--rail') }, [
     h('div', { class: 'martia-sidebar__head' }, [h('span', { class: 'martia-sidebar__brand' }, [h('span', { class: 'martia-sidebar__logo', 'aria-hidden': 'true' }, slots.logo ? slots.logo() : p.brand.slice(0, 1)), h('span', { class: 'martia-sidebar__brand-name' }, p.brand)]),
       p.collapsible && h('button', { type: 'button', class: 'martia-icon-btn', 'aria-label': p.collapsed ? 'Expandir barra lateral' : 'Contraer barra lateral', 'aria-expanded': !p.collapsed, onClick: () => emit('update:collapsed', !p.collapsed) }, [h(Icon, { name: 'sidebar' })])]),
     slots.default?.(), h('div', { class: 'martia-sidebar__spacer' }), slots.footer && h('div', { class: 'martia-sidebar__foot' }, slots.footer())]),

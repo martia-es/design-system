@@ -421,3 +421,15 @@ describe('Banner sin título y MethodBadge con métodos extra', () => {
     expect(screen.getByText('get').className).toContain('martia-badge--ok');
   });
 });
+
+describe('modo compacto y tonos nuevos', () => {
+  it('ThemeProvider density="compact" añade martia-compact', () => {
+    const { container } = render(<ThemeProvider theme="memtrace" density="compact">x</ThemeProvider>);
+    expect(container.firstElementChild?.classList.contains('martia-compact')).toBe(true);
+  });
+  it('Badge highlight y Spinner current', () => {
+    const { container } = render(<><Badge tone="highlight">x</Badge><Spinner tone="current" /></>);
+    expect(container.querySelector('.martia-badge--highlight')).toBeTruthy();
+    expect(container.querySelector('.martia-spinner--current')).toBeTruthy();
+  });
+});

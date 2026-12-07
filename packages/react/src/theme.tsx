@@ -11,6 +11,8 @@ export interface ThemeProviderProps {
   /** Nombre de un tema incluido en @martia_es/css (`mason`, `memtrace`) o un tema calculado con `createTheme`. */
   theme: PresetName | Theme;
   mode?: Mode;
+  /** `compact`: densidad de herramienta de trabajo (tablas, filtros, formularios largos). */
+  density?: 'comfortable' | 'compact';
   as?: ElementType;
   className?: string;
   style?: CSSProperties;
@@ -21,12 +23,12 @@ export interface ThemeProviderProps {
  * Activa un tema para todo lo que contiene. Para los presets basta la clase; para un tema
  * propio escribe las variables en línea (no necesitas CSS extra).
  */
-export function ThemeProvider({ theme, mode = 'light', as: Tag = 'div', className, style, children }: ThemeProviderProps) {
+export function ThemeProvider({ theme, mode = 'light', density = 'comfortable', as: Tag = 'div', className, style, children }: ThemeProviderProps) {
   const scope = useMemo<ThemeScope>(() => {
     const dark = mode === 'dark';
-    if (typeof theme === 'string') return { className: cx('martia-root', `martia-theme-${theme}`, dark && 'martia-dark') };
-    return { className: cx('martia-root', dark && 'martia-dark'), style: (dark ? theme.dark : theme.light) as CSSProperties };
-  }, [theme, mode]);
+    if (typeof theme === 'string') return { className: cx('martia-root', `martia-theme-${theme}`, dark && 'martia-dark', density === 'compact' && 'martia-compact') };
+    return { className: cx('martia-root', dark && 'martia-dark', density === 'compact' && 'martia-compact'), style: (dark ? theme.dark : theme.light) as CSSProperties };
+  }, [theme, mode, density]);
   return (
     <Ctx.Provider value={scope}>
       <Tag className={cx(scope.className, className)} style={{ ...scope.style, ...style }}>{children}</Tag>

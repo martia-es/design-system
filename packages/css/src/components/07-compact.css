@@ -1,0 +1,73 @@
+/*
+ * Modo compacto: la misma librería, con la densidad de una herramienta de trabajo (tablas, filtros,
+ * formularios largos). Se activa con la clase `martia-compact` en cualquier ancestro
+ * (ThemeProvider density="compact"). Solo toca tamaños, nunca colores.
+ */
+.martia-compact .martia-btn { height: 36px; padding: 0 16px; font-size: 13px; gap: 6px; border-radius: var(--martia-radius-lg); }
+.martia-compact .martia-btn--sm { height: 30px; padding: 0 12px; font-size: 12px; }
+.martia-compact .martia-icon-btn { width: 28px; height: 28px; border-radius: var(--martia-radius-sm); }
+.martia-compact .martia-icon-btn:not(.martia-icon-btn--sm) { width: 36px; height: 36px; }
+
+.martia-compact .martia-badge { height: auto; padding: 2px 8px; font-size: 11.5px; font-weight: 700; border-radius: var(--martia-radius-sm); gap: 5px; }
+.martia-compact .martia-badge--sm { height: auto; padding: 2px 8px; font-size: 11.5px; }
+.martia-compact .martia-badge__dot { width: 6px; height: 6px; margin-left: 0; }
+.martia-compact .martia-badge:has(.martia-badge__dot) { height: 22px; padding: 0 8px; gap: 6px; }
+
+.martia-compact { --martia-card-pad: 14px 16px; }
+.martia-compact .martia-card { border-radius: var(--martia-radius-lg); }
+.martia-compact .martia-card--flush { padding: 0; }
+
+.martia-compact .martia-field { gap: 4px; }
+.martia-compact .martia-field__label { font-size: 12px; font-weight: 700; color: var(--martia-muted); }
+.martia-compact .martia-field__help { font-size: 12px; line-height: 1.4; }
+.martia-compact .martia-field__error { font-size: 12px; font-weight: 600; line-height: 1.4; }
+.martia-compact .martia-input, .martia-compact .martia-select { height: 36px; font-size: 13px; border-radius: var(--martia-radius-lg); }
+.martia-compact .martia-input--sm, .martia-compact .martia-select--sm { height: 30px; font-size: 12px; }
+.martia-compact .martia-textarea { font-size: 13px; border-radius: var(--martia-radius-lg); }
+
+.martia-compact .martia-check { width: 16px; height: 16px; margin: 0; border-radius: 4px; }
+.martia-compact .martia-check--radio { border-radius: 50%; }
+.martia-compact .martia-check:checked::after { left: 4.5px; top: 1.5px; width: 4px; height: 8px; }
+.martia-compact .martia-check:indeterminate::after { left: 3px; right: 3px; top: 6.5px; }
+.martia-compact .martia-check--radio:checked::after { inset: 3px; left: 3px; top: 3px; }
+.martia-compact .martia-switch { width: 32px; height: 18px; }
+.martia-compact .martia-switch::before { top: 2px; left: 2px; width: 14px; height: 14px; }
+.martia-compact .martia-switch:checked::before, .martia-compact .martia-switch[aria-checked='true']::before { transform: translateX(14px); }
+
+.martia-compact .martia-seg { padding: 4px; border-radius: var(--martia-radius-sm); box-shadow: none; }
+.martia-compact .martia-seg__item { height: 32px; padding: 0 16px; font-size: 13px; border-radius: var(--martia-radius-sm); display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.martia-compact .martia-seg--sm { padding: 3px; }
+.martia-compact .martia-seg--sm .martia-seg__item { height: 24px; padding: 0 10px; font-size: 11.5px; border-radius: var(--martia-radius-xs, 4px); }
+.martia-compact .martia-seg__count { font-size: 11px; font-weight: 500; opacity: 0.75; }
+
+.martia-compact .martia-tabs--bar { gap: 4px; border-bottom: 1px solid var(--martia-line); overflow-x: auto; }
+.martia-compact .martia-tabs--bar .martia-tab { position: relative; height: 40px; padding: 0 14px; font-size: 13px; border-bottom: 0; white-space: nowrap; }
+.martia-compact .martia-tabs--bar .martia-tab[aria-selected='true'] { background: var(--martia-accent-soft); color: var(--martia-accent-text); }
+.martia-compact .martia-tabs--bar .martia-tab[aria-selected='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--martia-accent); }
+
+.martia-compact .martia-filter { height: 28px; padding: 4px 10px; gap: 6px; font-size: 12.5px; font-weight: 600; border-radius: 999px; border-color: var(--martia-line); }
+.martia-compact .martia-filter[aria-pressed='true'] { background: var(--martia-accent); border-color: var(--martia-accent); color: var(--martia-on-fill); }
+
+.martia-compact .martia-table-wrap { border: 1px solid var(--martia-line); border-radius: var(--martia-radius-lg); }
+.martia-compact .martia-table { font-size: 13px; }
+.martia-compact .martia-table th { height: 36px; padding: 0 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.martia-compact .martia-table td { height: auto; padding: 11px 14px; border-bottom: 1px solid var(--martia-line); }
+.martia-compact .martia-table--dense th { height: 30px; padding: 0 10px; }
+.martia-compact .martia-table--dense td { padding: 6px 10px; }
+
+.martia-compact .martia-menu { min-width: 0; padding: 4px; border-radius: var(--martia-radius-lg); }
+.martia-compact .martia-menu__item { min-height: 32px; font-size: 13px; }
+
+.martia-compact .martia-empty { padding: 32px 24px; }
+.martia-compact .martia-empty__title { font-size: 15px; }
+.martia-compact .martia-empty__body { font-size: 13px; }
+
+.martia-compact .martia-modal__head { padding: 18px 20px 4px; }
+.martia-compact .martia-modal__title { font-size: 16px; padding-top: 0; }
+.martia-compact .martia-modal__body { padding: 8px 20px; font-size: 13px; }
+.martia-compact .martia-modal__foot { padding: 14px 20px 18px; }
+
+/* Tamaños extra de Modal (además de --sm y --lg) */
+.martia-modal--md { --w: 560px; }
+.martia-modal--xl { --w: 900px; }
+.martia-modal--full { --w: calc(100vw - 32px); height: calc(100vh - 32px); }

@@ -7,7 +7,7 @@ import { EmptyState, Skeleton } from './feedback';
 import { Pagination } from './navigation';
 
 /* ---------- Badge ---------- */
-export type Tone = 'neutral' | 'accent' | 'ok' | 'warn' | 'err';
+export type Tone = 'neutral' | 'accent' | 'ok' | 'warn' | 'err' | 'highlight';
 export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children' | 'className'> {
   tone?: Tone;
   /** `soft`: fondo tenue. `outline`: texto neutro, color solo en el punto. `solid`: relleno. */

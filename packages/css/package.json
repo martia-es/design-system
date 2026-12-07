@@ -1,6 +1,6 @@
 {
   "name": "@martia_es/css",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Tokens de diseño parametrizables y estilos martia-* para todas las herramientas.",
   "type": "module",
   "sideEffects": [

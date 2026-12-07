@@ -1,6 +1,6 @@
 {
   "name": "@martia_es/vue",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Componentes Vue 3 de la librería de diseño (MemTrace).",
   "type": "module",
   "sideEffects": false,
@@ -20,7 +20,7 @@
     "build": "tsup src/index.ts --format esm --dts --clean --external vue --external @martia_es/css"
   },
   "peerDependencies": {
-    "@martia_es/css": "^0.1.0",
+    "@martia_es/css": "^0.2.0",
     "vue": "^3.4"
   },
   "devDependencies": {

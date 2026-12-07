@@ -9,11 +9,11 @@ export const cx = (...v: (string | false | null | undefined)[]) => v.filter(Bool
 export const ScopeKey: InjectionKey<{ class: string; style?: CSSProperties }> = Symbol('martia-scope');
 export const ThemeProvider = defineComponent({
   name: 'MartiaThemeProvider',
-  props: { theme: { type: [String, Object] as PropType<PresetName | Theme>, required: true }, mode: { type: String as PropType<Mode>, default: 'light' }, as: { type: String, default: 'div' } },
+  props: { theme: { type: [String, Object] as PropType<PresetName | Theme>, required: true }, mode: { type: String as PropType<Mode>, default: 'light' }, as: { type: String, default: 'div' }, density: { type: String as PropType<'comfortable' | 'compact'>, default: 'comfortable' } },
   setup(p, { slots }) {
     const scope = computed(() => {
       const dark = p.mode === 'dark';
-      return typeof p.theme === 'string' ? { class: cx('martia-root', `martia-theme-${p.theme}`, dark && 'martia-dark') } : { class: cx('martia-root', dark && 'martia-dark'), style: (dark ? p.theme.dark : p.theme.light) as CSSProperties };
+      return typeof p.theme === 'string' ? { class: cx('martia-root', `martia-theme-${p.theme}`, dark && 'martia-dark', p.density === 'compact' && 'martia-compact') } : { class: cx('martia-root', dark && 'martia-dark', p.density === 'compact' && 'martia-compact'), style: (dark ? p.theme.dark : p.theme.light) as CSSProperties };
     });
     provide(ScopeKey, { get class() { return scope.value.class; }, get style() { return scope.value.style; } } as never);
     return () => h(p.as, { class: scope.value.class, style: scope.value.style }, slots.default?.());
@@ -52,7 +52,7 @@ export const IconButton = defineComponent({
 
 export const Spinner = defineComponent({
   name: 'MartiaSpinner',
-  props: { variant: { type: String as PropType<'trazas' | 'ring' | 'dots'>, default: 'trazas' }, size: { type: String as PropType<'sm' | 'md' | 'lg'>, default: 'md' }, tone: { type: String as PropType<'accent' | 'ink' | 'muted'>, default: 'accent' }, label: String },
+  props: { variant: { type: String as PropType<'trazas' | 'ring' | 'dots'>, default: 'trazas' }, size: { type: String as PropType<'sm' | 'md' | 'lg'>, default: 'md' }, tone: { type: String as PropType<'accent' | 'ink' | 'muted' | 'current'>, default: 'accent' }, label: String },
   setup: (p) => () => h('span', { role: 'status', 'aria-label': p.label ? undefined : 'Cargando', class: cx('martia-spinner', p.size !== 'md' && `martia-spinner--${p.size}`, p.tone !== 'accent' && `martia-spinner--${p.tone}`) }, [
     p.variant === 'ring' && h('span', { class: 'martia-spinner__ring' }),
     p.variant === 'dots' && h('span', { class: 'martia-spinner__dots' }, [h('i'), h('i'), h('i')]),
@@ -63,7 +63,7 @@ export const Spinner = defineComponent({
 });
 
 /* ---------- Datos ---------- */
-export type Tone = 'neutral' | 'accent' | 'ok' | 'warn' | 'err';
+export type Tone = 'neutral' | 'accent' | 'ok' | 'warn' | 'err' | 'highlight';
 export const Badge = defineComponent({
   name: 'MartiaBadge',
   props: { tone: { type: String as PropType<Tone>, default: 'neutral' }, appearance: { type: String as PropType<'soft' | 'outline' | 'solid'>, default: 'soft' }, size: { type: String as PropType<'sm' | 'md' | 'lg'>, default: 'md' }, dot: Boolean },

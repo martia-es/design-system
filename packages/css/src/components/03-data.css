@@ -24,7 +24,7 @@
 .martia-badge--solid.martia-badge--err { --b-bg: var(--martia-err); --b-fg: var(--martia-on-err); }
 
 /* ---------- Card · Stat ---------- */
-.martia-card { background: var(--martia-card); border: 1px solid var(--martia-line); border-radius: calc(var(--martia-radius) + 2px); padding: 24px; box-sizing: border-box; }
+.martia-card { background: var(--martia-card); border: 1px solid var(--martia-line); border-radius: calc(var(--martia-radius) + 2px); padding: var(--martia-card-pad, 24px); box-sizing: border-box; }
 .martia-card--flush { padding: 0; overflow: hidden; }
 .martia-stat { display: flex; flex-direction: column; gap: 8px; }
 .martia-stat__label { font-size: 13px; font-weight: 600; color: var(--martia-muted); }
@@ -103,3 +103,6 @@ th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--martia-ink)
 .martia-change__path { font: 600 13px var(--martia-mono); color: var(--martia-ink); }
 .martia-change__desc { font-size: 13.5px; color: var(--martia-muted); margin-top: 4px; }
 .martia-badge.martia-mono { font-family: var(--martia-mono); }
+
+/* Tono de énfasis secundario (coral): destaca sin ser error */
+.martia-badge--highlight { --b-bg: color-mix(in srgb, var(--martia-highlight) 16%, var(--martia-card)); --b-fg: color-mix(in srgb, var(--martia-highlight) 70%, var(--martia-ink)); --b-dot: var(--martia-highlight); }

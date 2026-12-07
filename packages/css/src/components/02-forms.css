@@ -51,8 +51,8 @@
 .martia-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--martia-line); }
 .martia-switch { appearance: none; -webkit-appearance: none; margin: 0; flex: none; position: relative; width: 46px; height: 28px; border-radius: 999px; border: 0; background: var(--martia-line-strong); cursor: pointer; transition: background-color 0.15s; }
 .martia-switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28); transition: transform 0.15s; }
-.martia-switch:checked { background: var(--martia-fill); }
-.martia-switch:checked::before { transform: translateX(18px); }
+.martia-switch:checked, .martia-switch[aria-checked='true'] { background: var(--martia-fill); }
+.martia-switch:checked::before, .martia-switch[aria-checked='true']::before { transform: translateX(18px); }
 .martia-switch:focus-visible { outline: none; box-shadow: var(--martia-ring); }
 .martia-switch:disabled { opacity: 0.5; cursor: not-allowed; }
 

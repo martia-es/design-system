@@ -16,7 +16,7 @@
 .martia-menu--right { left: auto; right: 0; }
 .martia-menu__item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 0 10px; border: 0; border-radius: var(--martia-radius); background: transparent; color: var(--martia-ink); font: 500 14px/1 var(--martia-font); text-align: left; cursor: pointer; }
 .martia-menu__item:hover, .martia-menu__item:focus-visible { background: var(--martia-chip); }
-.martia-menu__item[aria-selected='true'] { background: var(--martia-sel); font-weight: 600; }
+.martia-menu__item[aria-selected='true'], .martia-menu__item[aria-pressed='true'] { background: var(--martia-sel); font-weight: 600; }
 .martia-menu__item--danger { color: var(--martia-err); } .martia-menu__item--danger:hover { background: var(--martia-err-bg); }
 .martia-menu__item[disabled] { color: var(--martia-faint); cursor: not-allowed; }
 .martia-menu__icon { flex: none; color: var(--martia-muted); } .martia-menu__item--danger .martia-menu__icon { color: inherit; }

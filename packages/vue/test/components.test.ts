@@ -104,3 +104,15 @@ describe('Banner sin título y MethodBadge con métodos extra (vue)', () => {
     expect(mount(MethodBadge, { props: { method: 'OPTIONS' } }).classes()).toContain('martia-badge--neutral');
   });
 });
+
+describe('modo compacto y tonos nuevos', () => {
+  it('ThemeProvider density="compact" añade martia-compact', () => {
+    const w = mount(ThemeProvider, { props: { theme: 'memtrace', density: 'compact' } });
+    expect(w.classes()).toContain('martia-compact');
+    expect(mount(ThemeProvider, { props: { theme: 'memtrace' } }).classes()).not.toContain('martia-compact');
+  });
+  it('Badge acepta el tono highlight y Spinner el tono current', () => {
+    expect(mount(Badge, { props: { tone: 'highlight' }, slots: { default: () => 'x' } }).classes()).toContain('martia-badge--highlight');
+    expect(mount(Spinner, { props: { tone: 'current' } }).classes()).toContain('martia-spinner--current');
+  });
+});

@@ -37,7 +37,7 @@
 /* ---------- Spinner ---------- */
 .martia-spinner { --sp: 32px; --sp-color: var(--martia-accent); display: inline-flex; align-items: center; gap: 12px; color: var(--martia-ink); font-size: 14px; font-weight: 500; }
 .martia-spinner--sm { --sp: 18px; } .martia-spinner--lg { --sp: 56px; }
-.martia-spinner--ink { --sp-color: var(--martia-ink); } .martia-spinner--muted { --sp-color: var(--martia-muted); }
+.martia-spinner--ink { --sp-color: var(--martia-ink); } .martia-spinner--muted { --sp-color: var(--martia-muted); } .martia-spinner--current { --sp-color: currentColor; }
 .martia-spinner__label { color: var(--martia-muted); }
 .martia-spinner__ring { width: var(--sp); height: var(--sp); box-sizing: border-box; flex: none; border-radius: 50%; border: calc(var(--sp) / 11 + 1px) solid color-mix(in srgb, var(--sp-color) 18%, transparent); border-top-color: var(--sp-color); animation: martia-spin 0.8s linear infinite; }
 .martia-spinner__dots { display: inline-flex; align-items: center; gap: calc(var(--sp) / 6); height: var(--sp); }
